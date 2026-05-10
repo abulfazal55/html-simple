@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Animated Web Page</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      overflow:hidden;
+    }
+
+    .container{
+      text-align:center;
+      color:white;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1{
+      font-size:60px;
+      margin-bottom:20px;
+      animation: slideDown 1.5s ease;
+    }
+
+    p{
+      font-size:22px;
+      margin-bottom:30px;
+      animation: fadeText 3s infinite alternate;
+    }
+
+    button{
+      padding:12px 25px;
+      font-size:18px;
+      border:none;
+      border-radius:30px;
+      background:white;
+      color:#0077ff;
+      cursor:pointer;
+      transition:0.3s;
+      animation: bounce 2s infinite;
+    }
+
+    button:hover{
+      background:#0077ff;
+      color:white;
+      transform:scale(1.1);
+    }
+
+    /* Animations */
+
+    @keyframes slideDown{
+      from{
+        transform:translateY(-100px);
+        opacity:0;
+      }
+      to{
+        transform:translateY(0);
+        opacity:1;
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+      }
+      to{
+        opacity:1;
+      }
+    }
+
+    @keyframes fadeText{
+      from{
+        opacity:0.5;
+      }
+      to{
+        opacity:1;
+      }
+    }
+
+    @keyframes bounce{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Welcome</h1>
+    <p>This is a simple animated web page.</p>
+    <button onclick="showMessage()">Click Me</button>
+  </div>
+
+  <script>
+    function showMessage(){
+      alert("Hello! Animation is working.");
+    }
+  </script>
+
+</body>
+</html>
